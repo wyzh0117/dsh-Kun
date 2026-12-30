@@ -36,7 +36,7 @@ Let each agent get on with its work while you focus on what matters.
 
 When several agents work at once, you often end up passing messages between them. Every time you switch sessions to share context, check progress or approve an action, you have to pick up the thread again.
 
-Kun lets agents in different sessions exchange messages, share results and hand off tasks. This is what we mean by agent-to-agent collaboration (A2A). DSH provides the underlying communication.
+Kun lets agents in different sessions exchange messages, share results and hand off tasks.
 
 That leaves three things for you to do.
 
@@ -50,19 +50,11 @@ Kun handles the coordination.
 
 ### Step 1 · Send this to your agent
 
-```text
-Please install Kun 1.0.0, a cross-session collaboration plugin for
-DeepSeek Harness (DSH). Read the installation instructions at
-https://github.com/wyzh0117/dsh-Kun and check my DSH version, runtime,
-DSH_HOME and active profile. Install only on DSH 0.4.1-alpha.1 or
-0.4.0-rc.2. If the version differs, stop and tell me why.
-Download dsh-kun-1.0.0.tgz and SHA256SUMS from
-https://github.com/wyzh0117/dsh-Kun/releases/tag/v1.0.0
-Verify the SHA-256 checksum and keep the package. Use the dsh plugin
-command that comes with this installation to add the local package
-to my active profile. Preserve my settings, sessions and other plugins.
-Ask before quitting or restarting DSH. Verify that Kun is enabled and
-that its sidebar entry and Task inbox open. Tell me where to find it.
+```bash
+Please install Kun 1.0.0, a plugin for coordinating multiple sessions in DeepSeek Harness (DSH).
+Project URL https://github.com/wyzh0117/dsh-Kun
+Read the installation guide and check my DSH version, runtime, DSH_HOME and active profile. Install a compatible version.
+Verify that Kun is enabled, opens from the left sidebar and lets me access the Task inbox. Show me how to open Kun.
 ```
 
 After installation, select **Kun** in the DSH sidebar. Kun uses the models, tools and permissions already configured in DSH. You can start without setting up a separate model service.
@@ -100,8 +92,7 @@ Talk to Kun in your own words. There are no commands to learn or workflows to co
 
 Try the short examples below. The GIFs show real DSH and Kun sessions with wait times cut out. The [recorded prompts](media/screenshots/demos/prompts.md) include project details and constraints. The agents decide how to divide the work.
 
-<details>
-<summary><strong id="01--turn-a-complex-task-into-a-workflow">01 · Turn a complex task into a workflow</strong></summary>
+### 01 · Turn a complex task into a workflow
 
 Describe a release check and have Kun draw a workflow you can reuse.
 
@@ -110,8 +101,6 @@ Describe a release check and have Kun draw a workflow you can reuse.
 ![Kun drafts a release workflow with failure branches and rework loops](media/screenshots/demos/en/01-workflow.gif)
 
 This is a draft. Blue lines show dependencies, dashed orange lines lead to failure branches, and purple lines send work back for fixes and retesting. When you run the workflow, independent steps can run in parallel and key decisions can wait for your confirmation.
-
-</details>
 
 ### 02 · Assign several tasks in one sentence
 
@@ -133,8 +122,7 @@ Review approvals, questions and plans from different sessions in the Task inbox.
 
 Selecting **Allow once** and submitting authorizes just that write. Approvals use DSH’s own controls. Typing “yes” in chat doesn’t grant permission.
 
-<details>
-<summary><strong id="04--see-every-session-at-a-glance">04 · See every session at a glance</strong></summary>
+### 04 · See every session at a glance
 
 Check progress across projects and spot the work that’s running, blocked or waiting for you.
 
@@ -144,10 +132,7 @@ Check progress across projects and spot the work that’s running, blocked or wa
 
 Checking progress leaves unread sessions marked as unread.
 
-</details>
-
-<details>
-<summary><strong id="05--reuse-work-youve-already-done">05 · Reuse work you’ve already done</strong></summary>
+### 05 · Reuse work you’ve already done
 
 Find the workflow you used last time and run it again with fresh inputs.
 
@@ -158,8 +143,6 @@ Find the workflow you used last time and run it again with fresh inputs.
 Each run has its own record, so you can still inspect earlier results. One-off changes apply to that run only. Ask for a lasting change to create a new version.
 
 > Add a security check this time and leave future runs unchanged.
-
-</details>
 
 ## More features
 

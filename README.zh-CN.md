@@ -36,7 +36,7 @@ Kun 是一个为 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deep
 
 当多个 Agent 同时工作时，你往往成了它们之间的传话人。切换会话、传递上下文、检查进度、处理审批，每一次切换都在消耗你的注意力。
 
-Kun 通过 Agent 之间的协作（Agent-to-Agent，A2A），让不同 Session 中的 Agent 能够跨会话交流、共享成果、交接任务。你可以在一个窗口中掌握全局，保持专注。这里的 A2A 描述协作方式，具体通信由 DSH 提供。
+Kun 通过 Agent 之间的协作（Agent-to-Agent，A2A），让不同 Session 中的 Agent 能够跨会话交流、共享成果、交接任务。你可以在一个窗口中掌握全局，保持专注。
 
 Kun 希望你只需要关注三件事。
 
@@ -50,15 +50,10 @@ Kun 希望你只需要关注三件事。
 
 ### 第一步　将以下内容发给你的 Agent
 
-```text
+```bash
 请帮我安装 Kun 1.0.0，这是一个 DeepSeek Harness（DSH）的多会话协作插件。
 项目地址 https://github.com/wyzh0117/dsh-Kun
-请阅读项目安装说明，检查当前 DSH、运行环境、DSH_HOME 和正在使用的 Profile。
-仅在 DSH 0.4.1-alpha.1 或 0.4.0-rc.2 上安装，版本不符请停下并说明原因。
-从 https://github.com/wyzh0117/dsh-Kun/releases/tag/v1.0.0
-下载 dsh-kun-1.0.0.tgz 和 SHA256SUMS，核验 SHA-256 后保留安装包。
-使用该安装配套的 dsh plugin 命令将本地包安装到当前 Profile。
-保留现有配置、会话和其他插件。如需退出或重启，请先征得我的同意。
+请阅读项目安装说明，检查当前 DSH、运行环境、DSH_HOME 和正在使用的 Profile。安装合适的版本。
 验证 Kun 已启用、左侧栏入口和任务收件箱能正常打开，并告诉我如何进入。
 ```
 
@@ -97,8 +92,7 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
 
 以下是可以直接试用的简短例句。动图来自真实的 DSH 和 Kun 会话，省略了等待时间。[实拍指令](media/screenshots/demos/prompts.md)包含具体项目和要求，实际分工由 Agent 决定。
 
-<details>
-<summary><strong id="01把复杂协作变成工作流">01　把复杂协作变成工作流</strong></summary>
+### 01　把复杂协作变成工作流
 
 用一句话描述发布检查，让 Kun 画出可复用的工作流。
 
@@ -107,8 +101,6 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
 ![Kun 根据发布要求绘制包含失败分支与返工回路的工作流草稿](media/screenshots/demos/zh/01-workflow.gif)
 
 图中是草稿。蓝线表示普通依赖，橙色虚线引出失败分支，紫线把问题送去修复，再交回复测。运行时，独立任务可以并行，关键步骤可设为等待人工确认。
-
-</details>
 
 ### 02　一句话安排多项工作
 
@@ -130,8 +122,7 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
 
 选择「允许一次」并提交后，只有这次写入获得授权。审批通过 DSH 原生控件完成，在聊天里回复“同意”不会代替审批。
 
-<details>
-<summary><strong id="04所有会话一目了然">04　所有会话，一目了然</strong></summary>
+### 04　所有会话，一目了然
 
 一次查看多个项目的进度，找出正在执行、遇到阻碍或等待你回应的工作。
 
@@ -141,10 +132,7 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
 
 查询进度不会自动将其他会话标记为已读。
 
-</details>
-
-<details>
-<summary><strong id="05复用已经完成的工作">05　复用已经完成的工作</strong></summary>
+### 05　复用已经完成的工作
 
 找到上次用过的工作流，带上新材料再运行一次。
 
@@ -155,8 +143,6 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
 每次运行单独记录，过去的结果仍可查看。临时调整只影响本次，明确要求长期修改时才会生成新版本。
 
 > 这次增加一次安全检查，以后的流程保持不变。
-
-</details>
 
 ## 更多功能
 
