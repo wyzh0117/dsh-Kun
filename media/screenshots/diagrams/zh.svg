@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 606" width="800" height="606" role="img" aria-labelledby="title desc">
+  <title id="title">Kun 如何协调发布检查</title>
+  <desc id="desc">Kun 直接委派任务，或运行工作流。不同会话的 Agent 可在 DSH 授权范围内互通。你在 Kun 处理待办，查看成果与执行记录。</desc>
+  <style>
+    svg{--paper:#f7f9fc;--panel:#fff;--line:#d5deea;--ink:#182636;--muted:#4b6079;--route:#8499b2;--azure:#2964ac;--bluebg:#eef5ff;--blueborder:#c4daf8;--bluecard:#fff;--mint:#116b5e;--tealbg:#ecf8f4;--tealborder:#bcdfd6;--mintcard:#fff;--dot:#c3cfdd;--snow:#fff}
+    @media(prefers-color-scheme:dark){
+      svg{--paper:#101721;--panel:#1c2836;--line:#36495d;--ink:#eff4fc;--muted:#b1c2d7;--route:#7894b5;--azure:#86bbff;--bluebg:#142640;--blueborder:#284c79;--bluecard:#1d3451;--mint:#6cdac2;--tealbg:#102d2d;--tealborder:#24564f;--mintcard:#193e3b;--dot:#37475b}
+    }
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif;text-anchor:middle;fill:var(--ink);font-weight:600;font-size:21px}
+    .label{fill:var(--muted);font-weight:500;font-size:17px}
+    .blue{fill:var(--azure)}
+    .teal{fill:var(--mint)}
+    .hub{fill:var(--snow);font-weight:700;font-size:26px}
+    .wire{fill:none;stroke:var(--route);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .icon{fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .card{stroke-width:1.4}
+    .compact{display:none}
+    @media(max-width:580px){
+      .wide{display:none}
+      .compact{display:inline}
+      text{font-size:29px}
+      .label{font-size:25px}
+      .hub{font-size:32px}
+      .wire{stroke-width:2.6}
+      .compact-test{font-size:26px}
+      .compact-result{font-size:24px}
+    }
+  </style>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="var(--dot)" opacity=".47"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8.5" refY="5" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="var(--route)" stroke-width="1.7" stroke-linejoin="round"/></marker>
+  </defs>
+  <g id="surface">
+    <rect class="card" x="1" y="1" width="798" height="604" rx="24" fill="var(--paper)" stroke="var(--line)"/>
+    <rect x="2" y="2" width="796" height="602" rx="23" fill="url(#grid)"/>
+  </g>
+  <g id="entry">
+    <rect class="card" x="32" y="32" width="136" height="66" rx="17" fill="var(--panel)" stroke="var(--line)"/>
+    <rect class="card" x="326" y="32" width="148" height="66" rx="17" fill="#2463b1"/>
+    <rect class="card" x="558" y="32" width="210" height="66" rx="17" fill="var(--panel)" stroke="var(--line)"/>
+    <path class="wire" d="M168 65H321" marker-end="url(#arrow)"/>
+    <path class="wire" d="M474 65H553" marker-end="url(#arrow)"/>
+    <path class="wire" d="M400 99v11q0 16-16 16H187q-16 0-16 16v58" marker-end="url(#arrow)"/>
+    <path class="wire" d="M663 99v11q0 16-16 16h-2q-16 0-16 16v58" marker-end="url(#arrow)"/>
+    <rect class="card" x="51" y="142" width="240" height="36" rx="8" fill="var(--paper)"/>
+    <rect class="card" x="477" y="142" width="285" height="36" rx="8" fill="var(--paper)"/>
+  </g>
+  <g id="routing-wide" class="wide">
+    <path class="icon" stroke="var(--muted)" transform="translate(65.2 50.2) scale(1.15)" d="M15.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/>
+    <text x="118" y="72">你</text>
+    <text x="400" y="74" class="hub">Kun</text>
+    <path class="icon" stroke="var(--azure)" transform="translate(590.8 50.8) scale(1.1)" d="M4 3h5v5H4zM15 16h5v5h-5zM4 16h5v5H4zM6.5 8v8M6.5 10v.5q0 1.5 2 1.5h7q2 0 2 2v2"/>
+    <text x="681" y="72">工作流</text>
+    <text x="245" y="49" class="label">发布检查</text>
+    <text x="171" y="166" class="label">直接委派</text>
+    <text x="629" y="166" class="label">满足依赖后派发</text>
+  </g>
+  <g id="routing-compact" class="compact">
+    <path class="icon" stroke="var(--muted)" transform="translate(65.2 50.2) scale(1.15)" d="M15.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/>
+    <text x="118" y="75">你</text>
+    <text x="400" y="76" class="hub">Kun</text>
+    <path class="icon" stroke="var(--azure)" transform="translate(590.8 50.8) scale(1.1)" d="M4 3h5v5H4zM15 16h5v5h-5zM4 16h5v5H4zM6.5 8v8M6.5 10v.5q0 1.5 2 1.5h7q2 0 2 2v2"/>
+    <text x="681" y="75">工作流</text>
+    <text x="245" y="49" class="label">发布检查</text>
+    <text x="171" y="168" class="label">直接委派</text>
+    <text x="629" y="168" class="label">满足依赖后派发</text>
+  </g>
+  <g id="sessions">
+    <rect class="card" x="32" y="204" width="736" height="183" rx="22" fill="var(--bluebg)" stroke="var(--blueborder)"/>
+    <rect class="card" x="52" y="268" width="238" height="94" rx="15" fill="var(--bluecard)" stroke="var(--blueborder)"/>
+    <rect class="card" x="510" y="268" width="238" height="94" rx="15" fill="var(--bluecard)" stroke="var(--blueborder)"/>
+    <path class="wire" stroke-dasharray="5 6" d="M297 316H503" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path class="wire" d="M171 388V449" marker-end="url(#arrow)"/>
+    <path class="wire" d="M629 388V449" marker-end="url(#arrow)"/>
+    <rect class="card" x="59" y="401" width="224" height="34" rx="8" fill="var(--paper)"/>
+    <rect class="card" x="502" y="401" width="254" height="34" rx="8" fill="var(--paper)"/>
+  </g>
+  <g id="return">
+    <rect class="card" x="32" y="453" width="736" height="127" rx="22" fill="var(--tealbg)" stroke="var(--tealborder)"/>
+    <rect class="card" x="52" y="503" width="318" height="58" rx="14" fill="var(--mintcard)" stroke="var(--tealborder)"/>
+    <rect class="card" x="390" y="503" width="358" height="58" rx="14" fill="var(--mintcard)" stroke="var(--tealborder)"/>
+  </g>
+  <g id="handoff-wide" class="wide">
+    <path class="icon" stroke="var(--azure)" transform="translate(295.76 221.76) scale(1.02)" d="M3 15h-1V3h16v1M6 8h16v13H6zM6 12h16"/>
+    <text x="416" y="241" class="blue">DSH 普通会话</text>
+    <path class="icon" stroke="var(--azure)" transform="translate(157.2 280.2) scale(1.15)" d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/>
+    <text x="171" y="340">代码审查</text>
+    <path class="icon" stroke="var(--azure)" transform="translate(616.04 281.04) scale(1.08)" d="M9 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-3M9 2h6v4H9zM8 13l3 3 5-6"/>
+    <text x="171" y="424" class="label">审批与提问</text>
+    <text x="629" y="424" class="label">回复与文件</text>
+    <path class="icon" stroke="var(--mint)" transform="translate(321.76 464.76) scale(1.02)" d="M3 9h11a6 6 0 0 1 0 12h-3M8 4 3 9l5 5"/>
+    <text x="416" y="484" class="teal">回到 Kun</text>
+    <path class="icon" stroke="var(--mint)" transform="translate(125.56 518.56) scale(1.12)" d="M2 14 5 5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l3 9v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 14h6l2.5 3h3l2.5-3h6"/>
+    <text x="227" y="539">任务收件箱</text>
+    <text x="629" y="340">回归测试</text>
+    <text x="400" y="298" class="label">获准后互通消息</text>
+    <path class="icon" stroke="var(--mint)" transform="translate(462.04 519.04) scale(1.08)" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8m-8 5h6"/>
+    <text x="588" y="539">成果与执行记录</text>
+  </g>
+  <g id="handoff-compact" class="compact">
+    <path class="icon" stroke="var(--azure)" transform="translate(271.76 221.76) scale(1.02)" d="M3 15h-1V3h16v1M6 8h16v13H6zM6 12h16"/>
+    <text x="416" y="244" class="blue">DSH 普通会话</text>
+    <path class="icon" stroke="var(--azure)" transform="translate(157.2 280.2) scale(1.15)" d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/>
+    <text x="171" y="339">代码审查</text>
+    <path class="icon" stroke="var(--azure)" transform="translate(616.04 281.04) scale(1.08)" d="M9 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-3M9 2h6v4H9zM8 13l3 3 5-6"/>
+    <text x="171" y="426" class="label">审批与提问</text>
+    <text x="629" y="426" class="label">回复与文件</text>
+    <path class="icon" stroke="var(--mint)" transform="translate(306.76 464.76) scale(1.02)" d="M3 9h11a6 6 0 0 1 0 12h-3M8 4 3 9l5 5"/>
+    <text x="416" y="487" class="teal">回到 Kun</text>
+    <path class="icon" stroke="var(--mint)" transform="translate(103.56 518.56) scale(1.12)" d="M2 14 5 5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l3 9v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 14h6l2.5 3h3l2.5-3h6"/>
+    <text x="227" y="542">任务收件箱</text>
+    <text x="629" y="339">回归测试</text>
+    <text x="400" y="298" class="label">获准后互通消息</text>
+    <path class="icon" stroke="var(--mint)" transform="translate(432.04 519.04) scale(1.08)" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8m-8 5h6"/>
+    <text x="588" y="542">成果与执行记录</text>
+  </g>
+</svg>

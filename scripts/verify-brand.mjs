@@ -17,6 +17,7 @@ const icon = readFileSync('media/brand/Kun-icon.png')
 assert.deepEqual([...icon.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10])
 assert.equal(icon.readUInt32BE(16), icon.readUInt32BE(20))
 assert.ok(icon.readUInt32BE(16) >= 256)
+const films = new Set()
 for (const [lang, file] of [['en', 'README.md'], ['zh', 'README.zh-CN.md']]) {
   const path = 'locale/' + lang + '.json'
   const { meta } = JSON.parse(read(path))
@@ -29,9 +30,19 @@ for (const [lang, file] of [['en', 'README.md'], ['zh', 'README.zh-CN.md']]) {
     ...pkg.engines.dsh.split(' || '), 'media/film/one-window/poster.webp']) {
     assert.ok(doc.includes(ref), file + ' missing ' + ref)
   }
-  const diagram = read('media/screenshots/diagrams/' + lang + '.mmd').trim()
+  const film = doc.match(/\[!\[.+?\]\(media\/film\/one-window\/poster\.webp\)\]\((https:\/\/github\.com\/user-attachments\/assets\/[\da-f-]+)\)/)
+  assert.ok(film, file + ' missing inline film')
+  films.add(film[1])
+  const base = 'media/screenshots/diagrams/' + lang
+  const diagram = read(base + '.mmd').trim()
   assert.ok(diagram.startsWith('flowchart') && doc.includes(diagram), file + ' diagram differs')
+  const title = diagram.match(/accTitle: (.+)/)?.[1]
+  assert.ok(title && doc.includes(`![${title}](${base}.svg)`), file + ' missing diagram preview')
+  const preview = read(base + '.svg')
+  assert.ok(preview.includes(`<title id="title">${title}</title>`), file + ' diagram title differs')
+  assert.match(preview, /prefers-color-scheme:\s*dark/)
 }
+assert.equal(films.size, 1, 'Both READMEs should play the same film')
 const listing = execFileSync('tar', ['-tzf', current], { encoding: 'utf8' }).trim().split('\n')
 assert.deepEqual(listing.sort(), entries.map(name => 'package/' + name).sort())
 for (const name of entries) {
@@ -53,11 +64,16 @@ for (const [lang, file] of [['en', 'README.md'], ['zh', 'README.zh-CN.md']]) {
   assert.deepEqual(demos, ['01-workflow', '02-delegate', '03-inbox', '04-overview', '05-rerun']
     .map(name => 'media/screenshots/demos/' + lang + '/' + name + '.gif'))
   const screens = paths.filter(x => x.endsWith('.png'))
-  assert.equal(screens.length, 12)
+  // The workflow canvas appears both below the film and in the original gallery.
+  assert.equal(screens.length, 14)
+  assert.equal(new Set(screens).size, 12)
+  assert.deepEqual(screens.slice(0, 2), ['dark', 'light']
+    .map(theme => 'media/screenshots/' + lang + '-' + theme + '/02-workflow.png'))
   for (const theme of ['light', 'dark']) {
     const group = screens.filter(x => x.startsWith('media/screenshots/' + lang + '-' + theme + '/'))
     assert.deepEqual(group.map(x => x.split('/').at(-1)).sort(),
-      ['01-overview.png', '02-workflow.png', '03-inbox.png', '04-trace.png', '05-automation.png', '06-delivery.png'])
+      ['01-overview.png', '02-workflow.png', '02-workflow.png', '03-inbox.png',
+        '04-trace.png', '05-automation.png', '06-delivery.png'])
   }
   for (const path of paths) {
     const bytes = readFileSync(path)

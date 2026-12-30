@@ -19,13 +19,18 @@ Use one persistent window to coordinate agents, build workflows, handle pending 
 
 Let each agent get on with its work while you focus on what matters.
 
-[![One Window, the Kun launch film. Select the cover for the 1080p video.](media/film/one-window/poster.webp)](https://github.com/wyzh0117/dsh-Kun/releases/download/v1.0.0/Kun-One-Window-1080p60.mp4)
+[![One Window, the Kun launch film. Select the cover for the 1080p video.](media/film/one-window/poster.webp)](https://github.com/user-attachments/assets/cccfb2bf-d0eb-442b-a90e-9ad86a7b5408)
 
 <p align="center">
   <strong>One Window</strong> · 47 seconds ·
   <a href="https://github.com/wyzh0117/dsh-Kun/releases/download/v1.0.0/Kun-One-Window-1080p60.mp4">1080p60 MP4</a> ·
   <a href="https://github.com/wyzh0117/dsh-Kun/releases/download/v1.0.0/Kun-One-Window-4K60.mp4">4K60 MP4</a>
 </p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/screenshots/en-dark/02-workflow.png">
+  <img src="media/screenshots/en-light/02-workflow.png" alt="Complete release workflow on the canvas">
+</picture>
 
 ## Why Kun?
 
@@ -95,7 +100,8 @@ Talk to Kun in your own words. There are no commands to learn or workflows to co
 
 Try the short examples below. The GIFs show real DSH and Kun sessions with wait times cut out. The [recorded prompts](media/screenshots/demos/prompts.md) include project details and constraints. The agents decide how to divide the work.
 
-### 01 · Turn a complex task into a workflow
+<details>
+<summary><strong id="01--turn-a-complex-task-into-a-workflow">01 · Turn a complex task into a workflow</strong></summary>
 
 Describe a release check and have Kun draw a workflow you can reuse.
 
@@ -104,6 +110,8 @@ Describe a release check and have Kun draw a workflow you can reuse.
 ![Kun drafts a release workflow with failure branches and rework loops](media/screenshots/demos/en/01-workflow.gif)
 
 This is a draft. Blue lines show dependencies, dashed orange lines lead to failure branches, and purple lines send work back for fixes and retesting. When you run the workflow, independent steps can run in parallel and key decisions can wait for your confirmation.
+
+</details>
 
 ### 02 · Assign several tasks in one sentence
 
@@ -125,7 +133,8 @@ Review approvals, questions and plans from different sessions in the Task inbox.
 
 Selecting **Allow once** and submitting authorizes just that write. Approvals use DSH’s own controls. Typing “yes” in chat doesn’t grant permission.
 
-### 04 · See every session at a glance
+<details>
+<summary><strong id="04--see-every-session-at-a-glance">04 · See every session at a glance</strong></summary>
 
 Check progress across projects and spot the work that’s running, blocked or waiting for you.
 
@@ -135,7 +144,10 @@ Check progress across projects and spot the work that’s running, blocked or wa
 
 Checking progress leaves unread sessions marked as unread.
 
-### 05 · Reuse work you’ve already done
+</details>
+
+<details>
+<summary><strong id="05--reuse-work-youve-already-done">05 · Reuse work you’ve already done</strong></summary>
 
 Find the workflow you used last time and run it again with fresh inputs.
 
@@ -147,9 +159,12 @@ Each run has its own record, so you can still inspect earlier results. One-off c
 
 > Add a security check this time and leave future runs unchanged.
 
+</details>
+
 ## More features
 
-### Choose a model for each task
+<details>
+<summary><strong id="choose-a-model-for-each-task">Choose a model for each task</strong></summary>
 
 > Use model A for code review and model B for testing and release notes.
 
@@ -157,7 +172,10 @@ Each run has its own record, so you can still inspect earlier results. One-off c
 
 Replace A, B and C with model names available in DSH. By default, the new model continues in the same session and on the same task, preserving the history and results. For a temporary change, add “Just this once, then switch back.”
 
-### See what each agent did
+</details>
+
+<details>
+<summary><strong id="see-what-each-agent-did">See what each agent did</strong></summary>
 
 Open a run’s trajectory to trace assignments, shared materials, original replies, revisions and final deliveries.
 
@@ -166,7 +184,10 @@ Open a run’s trajectory to trace assignments, shared materials, original repli
   <img src="media/screenshots/en-light/04-trace.png" alt="Execution history and handoffs for a release check">
 </picture>
 
-### Schedule recurring work
+</details>
+
+<details>
+<summary><strong id="schedule-recurring-work">Schedule recurring work</strong></summary>
 
 > Run this check every Friday at 4 pm and put together a weekly report.
 
@@ -177,7 +198,10 @@ Link a workflow to a DSH schedule. Start with a draft, then review the version, 
   <img src="media/screenshots/en-light/05-automation.png" alt="Reviewing a weekly schedule and its draft release workflow">
 </picture>
 
-### Collect the results in one place
+</details>
+
+<details>
+<summary><strong id="collect-the-results-in-one-place">Collect the results in one place</strong></summary>
 
 > Send the review report to the session handling fixes, then have the changes reviewed again.
 
@@ -187,6 +211,8 @@ Kun collects replies and files from the agents involved. Preview text, download 
   <source media="(prefers-color-scheme: dark)" srcset="media/screenshots/en-dark/06-delivery.png">
   <img src="media/screenshots/en-light/06-delivery.png" alt="Review findings, regression results and a release report from multiple sessions">
 </picture>
+
+</details>
 
 | Feature | What you can do |
 | --- | --- |
@@ -231,13 +257,22 @@ Kun collects replies and files from the agents involved. Preview text, download 
 
 Kun is itself a DSH session. It can delegate directly or use a workflow to coordinate handoffs as dependencies are met. Requests and results come back to the same window.
 
+<div align="center">
+
+![How Kun coordinates a release check](media/screenshots/diagrams/en.svg)
+
+</div>
+
+<details>
+<summary><a href="media/screenshots/diagrams/en.mmd">Diagram source</a></summary>
+
 ```mermaid
 flowchart TB
     accTitle: How Kun coordinates a release check
     accDescr: Kun delegates directly or runs a workflow. Agents can message each other if DSH allows it. You review requests, results and run history in Kun.
-    U([You]) -->|Release check| K(Kun)
+    U([You]) -->|Release check| K([Kun])
     K -->|Delegate directly| S
-    K --> W(Workflow)
+    K --> W([Workflow])
     W -->|As dependencies are met| S
     subgraph S[DSH sessions]
         direction LR
@@ -249,15 +284,21 @@ flowchart TB
         I(Task inbox)
         R(Results and run history)
     end
-    classDef hub fill:#376DAF,color:#fff,stroke:#376DAF,stroke-width:2px
+    classDef user fill:#f6f8fa,color:#182636,stroke:#91a4ba
+    classDef hub fill:#2463b1,color:#ffffff,stroke:#2463b1,stroke-width:2px,font-weight:bold
+    classDef session fill:#eaf3ff,color:#1d508d,stroke:#89b8ef,stroke-width:1.5px
+    classDef output fill:#e7f8f1,color:#11594f,stroke:#76bcae,stroke-width:1.5px
+    class U,W user
     class K hub
-    classDef task fill:#4077bf12,stroke:#7495b9
-    class U,W,A,B,I,R task
-    style S fill:#4077bf09,stroke:#7895b6
-    style V fill:#4077bf09,stroke:#7895b6
+    class A,B session
+    class I,R output
+    style S fill:#5797ed12,stroke:#709dd8,rx:14,ry:14
+    style V fill:#31a58a12,stroke:#6da99d,rx:14,ry:14
+    linkStyle default stroke:#8197b0,stroke-width:1.6px
+    linkStyle 4 stroke:#5689cc,stroke-dasharray:5 5
 ```
 
-[Diagram source](media/screenshots/diagrams/en.mmd)
+</details>
 
 - **Independent sessions.** Each session keeps its own context, tools and working directory. You can still open it and talk to it directly.
 - **Shared model access.** Kun uses the models configured in DSH. New sessions inherit the sender’s selection by default. Existing sessions keep their own settings.

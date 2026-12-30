@@ -1,9 +1,9 @@
 flowchart TB
     accTitle: Kun 如何协调发布检查
     accDescr: Kun 直接委派任务，或运行工作流。不同会话的 Agent 可在 DSH 授权范围内互通。你在 Kun 处理待办，查看成果与执行记录。
-    U([你]) -->|发布检查| K(Kun)
+    U([你]) -->|发布检查| K([Kun])
     K -->|直接委派| S
-    K --> W(工作流)
+    K --> W([工作流])
     W -->|满足依赖后派发| S
     subgraph S[DSH 普通会话]
         direction LR
@@ -15,9 +15,15 @@ flowchart TB
         I(任务收件箱)
         R(成果与执行记录)
     end
-    classDef hub fill:#376DAF,color:#fff,stroke:#376DAF,stroke-width:2px
+    classDef user fill:#f6f8fa,color:#182636,stroke:#91a4ba
+    classDef hub fill:#2463b1,color:#ffffff,stroke:#2463b1,stroke-width:2px,font-weight:bold
+    classDef session fill:#eaf3ff,color:#1d508d,stroke:#89b8ef,stroke-width:1.5px
+    classDef output fill:#e7f8f1,color:#11594f,stroke:#76bcae,stroke-width:1.5px
+    class U,W user
     class K hub
-    classDef task fill:#4077bf12,stroke:#7495b9
-    class U,W,A,B,I,R task
-    style S fill:#4077bf09,stroke:#7895b6
-    style V fill:#4077bf09,stroke:#7895b6
+    class A,B session
+    class I,R output
+    style S fill:#5797ed12,stroke:#709dd8,rx:14,ry:14
+    style V fill:#31a58a12,stroke:#6da99d,rx:14,ry:14
+    linkStyle default stroke:#8197b0,stroke-width:1.6px
+    linkStyle 4 stroke:#5689cc,stroke-dasharray:5 5

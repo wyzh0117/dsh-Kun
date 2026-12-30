@@ -19,13 +19,18 @@ Kun 是一个为 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deep
 
 让 Agent 各自工作，让你的注意力留在真正重要的事情上。
 
-[![Kun 宣传片《One Window》封面，点击获取 1080p 视频](media/film/one-window/poster.webp)](https://github.com/wyzh0117/dsh-Kun/releases/download/v1.0.0/Kun-One-Window-1080p60.mp4)
+[![Kun 宣传片《One Window》封面，点击获取 1080p 视频](media/film/one-window/poster.webp)](https://github.com/user-attachments/assets/cccfb2bf-d0eb-442b-a90e-9ad86a7b5408)
 
 <p align="center">
   <strong>One Window</strong> · 47 秒 ·
   <a href="https://github.com/wyzh0117/dsh-Kun/releases/download/v1.0.0/Kun-One-Window-1080p60.mp4">1080p60 MP4</a> ·
   <a href="https://github.com/wyzh0117/dsh-Kun/releases/download/v1.0.0/Kun-One-Window-4K60.mp4">4K60 MP4</a>
 </p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/screenshots/zh-dark/02-workflow.png">
+  <img src="media/screenshots/zh-light/02-workflow.png" alt="发布检查的完整工作流画布">
+</picture>
 
 ## 为什么选择 Kun？
 
@@ -92,7 +97,8 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
 
 以下是可以直接试用的简短例句。动图来自真实的 DSH 和 Kun 会话，省略了等待时间。[实拍指令](media/screenshots/demos/prompts.md)包含具体项目和要求，实际分工由 Agent 决定。
 
-### 01　把复杂协作变成工作流
+<details>
+<summary><strong id="01把复杂协作变成工作流">01　把复杂协作变成工作流</strong></summary>
 
 用一句话描述发布检查，让 Kun 画出可复用的工作流。
 
@@ -101,6 +107,8 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
 ![Kun 根据发布要求绘制包含失败分支与返工回路的工作流草稿](media/screenshots/demos/zh/01-workflow.gif)
 
 图中是草稿。蓝线表示普通依赖，橙色虚线引出失败分支，紫线把问题送去修复，再交回复测。运行时，独立任务可以并行，关键步骤可设为等待人工确认。
+
+</details>
 
 ### 02　一句话安排多项工作
 
@@ -122,7 +130,8 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
 
 选择「允许一次」并提交后，只有这次写入获得授权。审批通过 DSH 原生控件完成，在聊天里回复“同意”不会代替审批。
 
-### 04　所有会话，一目了然
+<details>
+<summary><strong id="04所有会话一目了然">04　所有会话，一目了然</strong></summary>
 
 一次查看多个项目的进度，找出正在执行、遇到阻碍或等待你回应的工作。
 
@@ -132,7 +141,10 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
 
 查询进度不会自动将其他会话标记为已读。
 
-### 05　复用已经完成的工作
+</details>
+
+<details>
+<summary><strong id="05复用已经完成的工作">05　复用已经完成的工作</strong></summary>
 
 找到上次用过的工作流，带上新材料再运行一次。
 
@@ -144,9 +156,12 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
 
 > 这次增加一次安全检查，以后的流程保持不变。
 
+</details>
+
 ## 更多功能
 
-### 自由选择不同的模型
+<details>
+<summary><strong id="自由选择不同的模型">自由选择不同的模型</strong></summary>
 
 > 代码审查使用模型 A，测试和发布说明使用模型 B。
 
@@ -154,7 +169,10 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
 
 将 A、B、C 换成 DSH 中可用的模型名称。换模续办默认保留原会话、原任务、历史记录和已有成果。临时调整时，可以补充“仅这次，完成后恢复”。
 
-### 随时了解 Agent 做了什么
+</details>
+
+<details>
+<summary><strong id="随时了解-agent-做了什么">随时了解 Agent 做了什么</strong></summary>
 
 打开执行轨迹，查看任务分工、材料传递、原始回复、修改记录和最终交付。
 
@@ -163,7 +181,10 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
   <img src="media/screenshots/zh-light/04-trace.png" alt="发布检查的执行轨迹和任务交接记录">
 </picture>
 
-### 让重复性工作按时执行
+</details>
+
+<details>
+<summary><strong id="让重复性工作按时执行">让重复性工作按时执行</strong></summary>
 
 > 每周五下午四点，运行这套检查流程并整理一份周报。
 
@@ -174,7 +195,10 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
   <img src="media/screenshots/zh-light/05-automation.png" alt="核对每周发布检查的定时安排和工作流草稿">
 </picture>
 
-### 在一个地方接收成果
+</details>
+
+<details>
+<summary><strong id="在一个地方接收成果">在一个地方接收成果</strong></summary>
 
 > 把刚才的审查报告交给负责修复的会话，处理完后再复核一次。
 
@@ -184,6 +208,8 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
   <source media="(prefers-color-scheme: dark)" srcset="media/screenshots/zh-dark/06-delivery.png">
   <img src="media/screenshots/zh-light/06-delivery.png" alt="集中查看多个会话交付的审查结果、回归结果和发布报告">
 </picture>
+
+</details>
 
 | 功能 | 用法 |
 | --- | --- |
@@ -228,13 +254,22 @@ grep ' dsh-kun-1\.0\.0\.tgz$' SHA256SUMS | shasum -a 256 -c - &&
 
 Kun 本身也是一个 DSH Session。它可以直接委派工作，也可以按工作流的依赖安排交接，再把待办和成果带回同一个窗口。
 
+<div align="center">
+
+![Kun 如何协调发布检查](media/screenshots/diagrams/zh.svg)
+
+</div>
+
+<details>
+<summary><a href="media/screenshots/diagrams/zh.mmd">查看图示源文件</a></summary>
+
 ```mermaid
 flowchart TB
     accTitle: Kun 如何协调发布检查
     accDescr: Kun 直接委派任务，或运行工作流。不同会话的 Agent 可在 DSH 授权范围内互通。你在 Kun 处理待办，查看成果与执行记录。
-    U([你]) -->|发布检查| K(Kun)
+    U([你]) -->|发布检查| K([Kun])
     K -->|直接委派| S
-    K --> W(工作流)
+    K --> W([工作流])
     W -->|满足依赖后派发| S
     subgraph S[DSH 普通会话]
         direction LR
@@ -246,15 +281,21 @@ flowchart TB
         I(任务收件箱)
         R(成果与执行记录)
     end
-    classDef hub fill:#376DAF,color:#fff,stroke:#376DAF,stroke-width:2px
+    classDef user fill:#f6f8fa,color:#182636,stroke:#91a4ba
+    classDef hub fill:#2463b1,color:#ffffff,stroke:#2463b1,stroke-width:2px,font-weight:bold
+    classDef session fill:#eaf3ff,color:#1d508d,stroke:#89b8ef,stroke-width:1.5px
+    classDef output fill:#e7f8f1,color:#11594f,stroke:#76bcae,stroke-width:1.5px
+    class U,W user
     class K hub
-    classDef task fill:#4077bf12,stroke:#7495b9
-    class U,W,A,B,I,R task
-    style S fill:#4077bf09,stroke:#7895b6
-    style V fill:#4077bf09,stroke:#7895b6
+    class A,B session
+    class I,R output
+    style S fill:#5797ed12,stroke:#709dd8,rx:14,ry:14
+    style V fill:#31a58a12,stroke:#6da99d,rx:14,ry:14
+    linkStyle default stroke:#8197b0,stroke-width:1.6px
+    linkStyle 4 stroke:#5689cc,stroke-dasharray:5 5
 ```
 
-[查看图示源文件](media/screenshots/diagrams/zh.mmd)
+</details>
 
 - **会话独立**　普通会话保留各自的上下文、工具和工作目录，仍可随时打开并直接交流。
 - **模型共享**　Kun 使用 DSH 已配置的模型。未指定时，新执行会话继承发起者的选择，已有会话沿用自身设置。
