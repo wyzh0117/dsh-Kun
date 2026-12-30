@@ -1,0 +1,10 @@
+.kun-activity-section { margin-block: 4px }
+.kun-activity-section > summary { color: var(--kun-muted); font-size: 12px }
+.kun-activity-session + .kun-activity-session { border-block-start: 1px solid var(--kun-line) }
+.kun .kun-activity-session .kun-session { padding-inline-start: 0 }
+.kun-activity-items { padding-inline-start: 12px }
+.kun .kun-activity-items .kun-btn { min-height: 27px; font-size: 12px }
+.kun-state-dot { display: inline-flex; align-items: center; flex: none }
+.kun .kun-reference-chip { display: inline-flex; align-items: center; gap: 0; padding: 0 2px }
+.kun-reference-chip > span { display: inline-flex; align-items: center; gap: 5px; padding-inline-start: 6px }
+.kun .kun-reference-chip .kun-btn { min-height: 26px; padding-inline: 5px }

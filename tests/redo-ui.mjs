@@ -1,0 +1,368 @@
+// Installed DSH Web + a synthetic loopback provider. Never connects to a daily Profile.
+import assert from 'node:assert/strict'
+import {setTimeout as wait} from 'node:timers/promises'
+import {environment,until} from './native-harness.mjs'
+import {call,text} from './requests-provider.mjs'
+
+const [archive,out]=process.argv.slice(2)
+const started=Date.now()
+let project,planned
+const gates=new Map()
+const reply=async body=>{
+  const messages=body.messages ?? []
+  const user=messages.findLastIndex(m=>m.role==='user'&&/UI_(?:NO_DISPATCH|PLAN|BIND_|WORK_)|面板独立记录/.test(text(m.content)))
+  const prompt=text(messages[user]?.content)
+  if (user<0 || prompt.includes('面板独立记录')) return {content:'普通回复。'}
+  const tool=messages.slice(user+1).find(m=>m.role==='tool')
+  if (tool) {
+    return {content:'受控协作请求已处理。'}
+  }
+  if (prompt.includes('UI_PLAN')) return call('kun_author_workflow',planned)
+  const command=prompt.match(/UI_BIND_(ONE|TWO)/)?.[1]
+  if (command) return call('kun_dispatch',{text:'UI_WORK_'+command})
+  const gate=gates.get(prompt.match(/UI_WORK_(ONE|TWO)/)?.[1])
+  if (gate) await gate.promise
+  return {content:'本轮受控回复已交付。'}
+}
+const E=await environment({archive,out,language:'zh',width:1440,height:900,reply})
+let stage=''
+const {button,check,snapshot,input}=E
+function step(name){stage=name;console.log('→',name)}
+try {
+  step('加载隔离 Web Host')
+  await E.start()
+  const {page}=E
+  page.setDefaultTimeout(20000)
+  await E.open()
+  await button('否').click()
+  const active=(await snapshot()).active
+  project=await E.makeProject()
+  const a=await E.create(project,'同名审核')
+  const b=await E.create(project,'同名审核')
+  const c=await E.create(project,'委托专员')
+  await E.prompt(c,'准备受控委托资料。')
+  await E.settled(c)
+  await until('会话入目录',async()=>{const s=await snapshot();return [a,b,c].every(id=>s.sessions.some(row=>row.id===id))})
+  const seat=E.viewport().locator('[data-composer-seat]').first()
+  const picker=()=>button('选择通信目标',seat)
+  const chip=page.locator('.kun-chip[title="解除绑定"]')
+  const toast=page.locator('.kun-toast')
+  const panel=page.locator('[data-session-panel]').first()
+  const panelToggle=page.locator('[id^="dsh-session-panel-toggle-"]').first()
+  const tabs=page.locator('[data-conversation-tabs]')
+  const tab=name=>tabs.getByRole('tab',{name,exact:true})
+  const dialog=page.locator('dialog[open]').last()
+  const act=async label=>button(label,dialog).click()
+  const showPanel=async visible=>{
+    if ((await panel.isVisible())!==visible) await panelToggle.click()
+    await panel.waitFor({state:visible?'visible':'hidden'})
+    await wait(250)
+  }
+  const inbox=async()=>{
+    await button('任务收件箱').click()
+    await page.locator('.kun-request-inbox').waitFor()
+    assert.doesNotMatch(await dialog.innerText(),/草稿/u)
+    assert.equal(await dialog.locator('.kun-request-inbox-filters button').count(),6)
+  }
+  const bind=async mode=>{
+    await picker().click()
+    const options=dialog.locator('.kun-entry').filter({hasText:'同名审核'})
+    await options.last().waitFor()
+    const names=await options.allTextContents()
+    assert.equal(new Set(names).size,2)
+    assert.ok(!names.some(n=>n.includes(a)||n.includes(b)))
+    await dialog.locator('.kun-entry').filter({hasText:'委托专员'}).click()
+    await page.getByRole('dialog',{name:'绑定通信目标'}).waitFor()
+    await act(mode)
+    await chip.filter({hasText:mode}).waitFor()
+  }
+  const send=async value=>{
+    await input().fill(value)
+    await input().press('Enter')
+  }
+  step('T14 草稿与信息源')
+  await input().fill('保留这一段未发文字。')
+  const file='草稿资料.txt'
+  await seat.locator('input[type=file]').first().setInputFiles({name:file,mimeType:'text/plain',buffer:Buffer.from('合成文字资料')})
+  const attachment=seat.getByTitle(file,{exact:true})
+  await attachment.waitFor()
+  await inbox()
+  for (const filter of await dialog.locator('.kun-request-inbox-filters button').all()) {
+    await filter.click()
+    assert.equal(await filter.getAttribute('aria-pressed'),'true')
+    assert.match(await filter.innerText(),/\d+$/)
+  }
+  await act('关闭任务收件箱')
+  await attachment.waitFor()
+  assert.match(await input().innerText(),/保留这一段/)
+  await input().fill('')
+  await showPanel(true)
+  assert.equal(await panel.getByText('选择对话上下文').count(),0)
+  await button('信息源',panel).click()
+  assert.equal(await dialog.locator(".kun-sources-entry").count(),0)
+  await page.keyboard.press('Escape')
+  await showPanel(false)
+  check('T14 收件箱六个筛选无草稿，未发文字和附件仍在。原生面板内无聊天项目切换和缺失集成占位')
+  step('T15 名称建图与拖放')
+  await tab('工作流').click()
+  const editor=page.locator('.kun-flow')
+  const board=editor.locator('.kun-flow-board')
+  const nodes=editor.locator('[data-kun-node]')
+  const empty='拖入会话，或在聊天中描述工作流'
+  await board.getByText(empty).waitFor()
+  const initial=await snapshot(), calls=E.requests
+  await button('＋ 新建工作流',editor).click()
+  assert.equal(await dialog.locator('input,select,textarea').count(),1)
+  await dialog.getByLabel('名称').fill('委托校验流程')
+  await act('保存')
+  const workflows=editor.getByLabel('选择工作流')
+  await workflows.waitFor()
+  const id=await workflows.inputValue()
+  await board.getByText(empty).waitFor()
+  const created=await snapshot()
+  assert.equal(created.sessions.length,initial.sessions.length)
+  assert.equal(created.tasks.length,initial.tasks.length)
+  assert.equal(created.flows.workflows.find(w=>w.id===id).nodes.length,0)
+  assert.equal(calls,E.requests)
+  const source=E.row(c)
+  if (!await source.isVisible()) await page.getByText('mini-board',{exact:true}).first().click()
+  await source.dragTo(board,{targetPosition:{x:80,y:150}})
+  await nodes.first().waitFor()
+  assert.equal(await dialog.count(),0)
+  await board.dblclick({position:{x:55,y:94}})
+  assert.equal(await dialog.count(),0)
+  await button('编辑 委托专员').click()
+  await dialog.getByLabel('任务要求').fill('核对并整理抄本。')
+  await act('保存')
+  await until('节点更新',async()=>(await snapshot()).flows.workflows.find(w=>w.id===id)?.nodes[0]?.prompt==='核对并整理抄本。')
+  await board.click({position:{x:55,y:94}})
+  check('T15 名称建图无模型调用、会话与任务增量，两种空图、原生会话拖入、空白双击、编辑保存',{requests:E.requests-calls})
+  step('T16 工作流菜单')
+  for (const [width,height] of [[1440,900],[480,650]]) {
+    await E.resize(width,height)
+    const menu=button('工作流操作')
+    await menu.press('Enter')
+    await page.locator('.kun-flow-menu').waitFor()
+    await wait(150)
+    const rect=await page.locator('.kun-flow-menu').boundingBox()
+    assert.ok(rect.x>=0 && rect.y>=0 && rect.x+rect.width<=width && rect.y+rect.height<=height)
+    await button('删除工作流').focus()
+    await page.keyboard.press('Escape')
+    assert.ok(await menu.evaluate(el=>document.activeElement===el))
+  }
+  await E.resize(1440,900)
+  check('T16 宽窄工作流菜单均在原生视口内，键盘关闭可返回焦点')
+  step('T15 对话补充当前流程')
+  await attachment.waitFor()
+  const first=(await snapshot()).flows.workflows.find(w=>w.id===id).nodes[0]
+  planned={name:'委托校验流程',workspaceId:project,nodes:[
+    {id:first.id,title:first.title,prompt:first.prompt,sessionId:c},
+    {id:'check',title:'联合核对',prompt:'查阅整理后的要点。',delivery:false}],
+    edges:[{from:first.id,to:'check',condition:'success',transfer:['reply']}]}
+  await send('UI_PLAN 请给当前工作流补充联合核对，保留原任务，暂不运行。')
+  await until('受控工具编排',async()=>(await snapshot()).flows.workflows.find(w=>w.id===id)?.nodes.length===2)
+  await E.settled(active)
+  assert.equal((await snapshot()).flows.runs.length,0)
+  check('T15 对话调用工具更新当前流程 · 受控响应，未启动')
+  step('T17 触发及交接')
+  const edge=board.locator('[data-kun-edge]').first()
+  for (const condition of ['finish','any','custom','failure','success']) {
+    await edge.press('Enter')
+    await dialog.getByLabel('触发条件').selectOption(condition)
+    if(condition==='custom') await dialog.getByLabel('满足什么条件后继续？').fill('校验负责人确认')
+    await dialog.locator('[name=transfer][value=reply]').setChecked(condition!=='finish')
+    await act('保存')
+    await dialog.waitFor({state:'hidden'})
+    const label={success:'通过后',failure:'失败后',any:'任一通过',finish:'结束后',custom:'确认后'}[condition]
+    await edge.filter({hasText:label}).waitFor()
+    await until('回读 '+condition,async()=>{
+      const rule=(await snapshot()).flows.workflows.find(w=>w.id===id)?.edges[0]
+      return rule?.condition===condition && rule.transfer.length===(condition==='finish'?0:1)
+    })
+  }
+  await edge.press('Enter')
+  await dialog.getByLabel('触发条件').selectOption('rework')
+  assert.equal(await dialog.getByLabel('最多轮次').inputValue(),'3')
+  await dialog.locator('[name=retryTransfer][value=files]').check()
+  await act('保存')
+  await button('修复后复测').waitFor()
+  const revised=(await snapshot()).flows.workflows.find(w=>w.id===id)
+  assert.equal(revised.edges.length,0)
+  assert.equal(await board.locator('[data-wire-kind=rework]').count(),2)
+  const rule=revised.nodes.find(n=>n.id===first.id).rework
+  assert.deepEqual(rule.repairTransfer,['reply'])
+  assert.deepEqual(rule.retryTransfer,['files'])
+  await button('修复后复测').press('Enter')
+  assert.equal(await dialog.locator('[name=transfer][value=reply]').isChecked(),true)
+  await dialog.getByLabel('触发条件').selectOption('success')
+  await act('保存')
+  await edge.filter({hasText:'通过后'}).waitFor()
+  assert.equal(await board.locator('[data-wire-kind=rework]').count(),0)
+  check('T17 五种条件、只排序和传回复分别生效。双向返工共用一条规则，去程与回程交接可分别选择')
+  step('T16 原生视图内画布手势')
+  const rect=await board.boundingBox()
+  const move=async(x,y,dx,dy)=>{
+    await page.mouse.move(x,y)
+    await page.mouse.down()
+    await page.mouse.move(x+dx,y+dy,{steps:12})
+    await page.mouse.up()
+  }
+  const output=await button('委托专员 输出端口').boundingBox()
+  await move(output.x+6,output.y+6,rect.x+rect.width-148-output.x,rect.y+80-output.y)
+  assert.equal(await dialog.count(),0)
+  assert.equal(await board.locator('[data-kun-edge]').count(),1)
+  await page.keyboard.down('Shift')
+  await move(rect.x+8,rect.y+56,rect.width-16,rect.height-112)
+  await page.keyboard.up('Shift')
+  await board.getByText('已选 2 项').waitFor()
+  const node=nodes.first()
+  const before=await node.boundingBox()
+  await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2)
+  await page.mouse.wheel(0,100)
+  await until('滚轮缩放',async()=>(await node.boundingBox()).width<before.width)
+  const zoomed=await node.boundingBox()
+  await move(rect.x+53,rect.y+108,25,28)
+  const panned=await node.boundingBox()
+  assert.ok(Math.abs(panned.x-zoomed.x-25)<2 && Math.abs(panned.y-zoomed.y-28)<2)
+  await button('适应画布').click()
+  check('T16 实际端口拖空、Shift 框选两节点、滚轮缩小和平移')
+  await tab('对话').click()
+  await input().waitFor()
+  step('T13 拖放与通信绑定')
+  await source.hover()
+  await page.mouse.down()
+  try {
+    const rect=await E.viewport().boundingBox()
+    await page.mouse.move(rect.x+42,rect.y+121,{steps:15})
+    await page.mouse.move(rect.x+45,rect.y+122)
+    const zones=page.locator('[data-drop-zone]')
+    const once=zones.filter({has:page.locator('[data-kun-drop=once]')})
+    await once.waitFor()
+    await wait(350)
+    assert.match(await once.innerText(),/单次通信/)
+    const box=await once.boundingBox()
+    await page.mouse.move(box.x+box.width/2,box.y+box.height/2,{steps:14})
+    await wait(180)
+  } finally {await page.mouse.up()}
+  await chip.filter({hasText:'单次通信'}).waitFor()
+  await chip.click()
+  await bind('单次通信')
+  let rejected=false
+  const rejectSend=async route=>{
+    if (route.request().postDataJSON()?.action!=='send' || rejected) return route.continue()
+    rejected=true
+    await route.fulfill({status:400,json:{error:'受控拒收，未投递。'}})
+  }
+  await page.route('**/api/kun',rejectSend)
+  await send('UI_FAIL 这条消息应当被拒收。')
+  await page.getByText(/受控拒收/).first().waitFor()
+  await page.unroute('**/api/kun',rejectSend)
+  assert.match(await input().innerText(),/UI_FAIL/)
+  assert.ok(await chip.isVisible())
+  check('T13 受控模拟发送拒收，草稿与单次绑定仍保留')
+  await send('UI_NO_DISPATCH 仅回报进度，暂不转交。')
+  await until('仅 Kun 回答',async()=>(await snapshot()).tasks.some(t=>t.kind==='chat'&&t.title.includes('UI_NO_DISPATCH')&&t.status==='completed'))
+  assert.ok(await chip.isVisible())
+  const workers=()=>snapshot().then(s=>s.tasks.filter(t=>t.kind==='dispatch'&&t.sessionId===c))
+  assert.equal((await workers()).length,0)
+  for (const name of ['ONE','TWO']) {
+    const gate=Promise.withResolvers()
+    gates.set(name,gate)
+    if (name==='TWO') await bind('持续通信')
+    await send('UI_BIND_'+name+' 请将受控工作交给指定专员。')
+    const job=await until('专员接收 '+name,async()=>(await workers()).find(t=>t.acceptedSeq!==undefined&&t.title.includes(name)))
+    assert.ok(job.originId)
+    await chip.waitFor({state:name==='ONE'?'hidden':'visible'})
+    if (name==='ONE') {
+      await showPanel(true)
+      const row=panel.locator('.kun-activity-session').filter({hasText:'委托专员'}).first()
+      const fold=row.locator('.kun-activity-fold')
+      assert.equal(await fold.getAttribute('aria-expanded'),'true')
+      await fold.click()
+      assert.equal(await fold.getAttribute('aria-expanded'),'false')
+    }
+    gate.resolve()
+    await toast.filter({hasText:'UI_WORK_'+name+' 已完成'}).waitFor()
+    const start=Date.now()
+    const box=await toast.boundingBox()
+    assert.ok(box.y<100 && box.x>600)
+    if (name==='ONE') {
+      await toast.click()
+      await dialog.getByText(/本轮受控回复/).waitFor()
+      await page.keyboard.press('Escape')
+      const row=panel.locator('.kun-activity-session').filter({hasText:'委托专员'}).first()
+      assert.equal(await row.locator('.kun-activity-fold').getAttribute('aria-expanded'),'false')
+      await row.locator('.kun-activity-fold').click()
+      await button('选择通信目标',row).click()
+      await page.getByRole('dialog',{name:'绑定通信目标'}).waitFor()
+      await page.keyboard.press('Escape')
+      await button('引用最新回复',row).click()
+      await page.locator('.kun-reference-chip').waitFor()
+      await button(/移除引用/).click()
+      await showPanel(false)
+    } else {
+      await toast.waitFor({state:'hidden'})
+      const elapsed=Date.now()-start
+      assert.ok(elapsed>4200 && elapsed<6000)
+      check('T16 点击通知打开该次原答，另一次自动消失',{elapsed})
+      assert.ok(await chip.isVisible())
+      await chip.click()
+    }
+    await E.settled(active)
+  }
+  assert.equal((await workers()).length,2)
+  assert.equal((await snapshot()).tasks.filter(t=>t.kind==='dispatch'&&t.sessionId!==c).length,0)
+  check('T13 拖放、同名目标区分、单次接收前保留及接收后解除、持续绑定不广播')
+  step('T12 面板伸缩与独立折叠')
+  await showPanel(true)
+  const row=panel.locator('.kun-activity-session').filter({hasText:'委托专员'}).first()
+  await row.waitFor()
+  assert.equal(await row.locator('.kun-activity-fold').getAttribute('aria-expanded'),'true')
+  const height=async()=>panel.evaluate(el=>({height:el.clientHeight,scrollHeight:el.scrollHeight,mode:el.dataset.sessionPanel}))
+  const short=await height()
+  for(let i=0;i<9;i++) {await E.prompt(c,'面板独立记录 '+i);await E.settled(c)}
+  await input().fill('增加原生输入区高度。\n'.repeat(8))
+  await wait(350)
+  await until('长列表超出原生视口',async()=>{const h=await height();return h.scrollHeight>h.height})
+  const long=await height()
+  assert.ok(long.height<=short.height && long.scrollHeight>short.scrollHeight)
+  assert.equal(await row.locator('.kun-activity-fold').getAttribute('aria-expanded'),'true')
+  assert.ok(await panel.locator('.kun-activity-items,.kun-activity-list').evaluateAll(list=>list.length && list.every(el=>getComputedStyle(el).maxHeight==='none')))
+  const collapse=panel.locator('[data-session-panel-section="environment"] [data-section-collapse]').first()
+  await collapse.click()
+  assert.equal(await collapse.getAttribute('aria-expanded'),'false')
+  assert.ok(await row.isVisible())
+  await collapse.click()
+  assert.equal(await collapse.getAttribute('aria-expanded'),'true')
+  await input().fill('')
+  await E.resize(550,760)
+  await showPanel(true)
+  const narrow=await height()
+  assert.equal(narrow.mode,'overlay')
+  assert.ok(narrow.scrollHeight>narrow.height)
+  await E.resize(1440,900)
+  await showPanel(true)
+  await row.locator('.kun-session .kun-grow').first().click()
+  await page.locator('[data-conversation-variant=main][data-conversation-session="'+c+'"]').waitFor()
+  await E.open()
+  check('T12 长短列表、窄窗、原生输入增高、汇总折叠、手动行状态保留、名称跳转和书本引用',{short,long,narrow})
+  await button('清空 Kun 的面板记录').click()
+  await act('确认清空')
+  await inbox()
+  await button(/^已结束/,dialog).click()
+  await dialog.locator('.kun-request-group').filter({hasText:'委托专员'}).first().waitFor()
+  await until('面板已清空',async()=>(await workers()).filter(t=>t.cleared).length===2)
+  assert.equal((await snapshot()).flows.workflows.find(w=>w.id===id).nodes.length,2)
+  await act('关闭任务收件箱')
+  check('T09、T14 清空面板仍能回查原委托，工作流保留')
+  assert.deepEqual(E.proof.errors,[])
+} catch (error) {
+  E.proof.errors.push(E.safe(stage+' · '+error.message).slice(0,500))
+  if(E.page) await E.shot('redo-ui-failure',stage).catch(()=>{})
+  throw new Error(E.safe(stage+' · '+error.message))
+} finally {
+  E.proof.elapsedMs=Date.now()-started
+  E.proof.requests=E.requests
+  for (const gate of gates.values()) gate.resolve()
+  try { await E.finish() } finally { await E.save('redo-ui') }
+}

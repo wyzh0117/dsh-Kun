@@ -1,0 +1,23 @@
+flowchart TB
+    accTitle: Kun 如何协调发布检查
+    accDescr: Kun 直接委派任务，或运行工作流。不同会话的 Agent 可在 DSH 授权范围内互通。你在 Kun 处理待办，查看成果与执行记录。
+    U([你]) -->|发布检查| K(Kun)
+    K -->|直接委派| S
+    K --> W(工作流)
+    W -->|满足依赖后派发| S
+    subgraph S[DSH 普通会话]
+        direction LR
+        A(代码审查) <-->|获准后互通消息| B(回归测试)
+    end
+    S -->|审批与提问| I
+    S -->|回复与文件| R
+    subgraph V[回到 Kun]
+        I(任务收件箱)
+        R(成果与执行记录)
+    end
+    classDef hub fill:#376DAF,color:#fff,stroke:#376DAF,stroke-width:2px
+    class K hub
+    classDef task fill:#4077bf12,stroke:#7495b9
+    class U,W,A,B,I,R task
+    style S fill:#4077bf09,stroke:#7895b6
+    style V fill:#4077bf09,stroke:#7895b6

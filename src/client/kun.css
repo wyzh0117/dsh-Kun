@@ -1,0 +1,111 @@
+.kun {
+  --kun-bg: var(--dsw-alias-bg-base, #171719);
+  --kun-fg: var(--dsw-alias-label-primary, #efeff1);
+  --kun-muted: var(--dsw-alias-label-secondary, #a3a3ad);
+  --kun-hover: var(--dsw-alias-interactive-bg-hover, color-mix(in srgb, var(--kun-fg) 8%, transparent));
+  --kun-line: var(--dsw-alias-border-l3, color-mix(in srgb, var(--kun-fg) 15%, transparent));
+  --kun-panel: color-mix(in srgb, var(--kun-bg) 95%, var(--kun-fg));
+  --kun-accent: light-dark(#3660c6, #91b7ff);
+  --kun-good: light-dark(#13805a, #53d9a0);
+  --kun-danger: light-dark(#c42e3f, #ff8993);
+  display: contents; color: var(--kun-fg); font-size: 14px; line-height: 1.5;
+}
+.kun-first, .kun-row { display: flex; align-items: center; gap: 6px }
+.kun-space { flex: 1 }
+.kun .kun-btn {
+  appearance: none; font: inherit; line-height: 1.4; border: 0; color: inherit; background: transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 30px; border-radius: 8px; padding: 5px 9px; cursor: pointer;
+}
+.kun .kun-btn:hover:not(:disabled), .kun .kun-btn[aria-pressed=true] { background: var(--kun-hover) }
+.kun .kun-btn:disabled { opacity: .55; cursor: default }
+.kun .kun-btn:focus-visible, .kun summary:focus-visible { outline: 2px solid var(--kun-accent); outline-offset: 1px }
+.kun-inline, .kun-first {
+  width: 100%; margin: 10px auto; font-size: 13px;
+  flex: none; overflow-wrap: anywhere; box-sizing: border-box;
+}
+.kun-first { padding: 9px 12px; border-radius: 12px; border: 1px solid var(--kun-line); background: var(--kun-panel) }
+.kun-first span { flex: 1 }
+.kun-first button { padding: 5px 12px; background: var(--kun-hover); border: 1px solid var(--kun-line) }
+.kun-btn svg, .kun-dot { flex: none }
+.kun-welcome { margin: 18px 0 12px; font-size: 15px; line-height: 1.75; user-select: text; overflow-wrap: anywhere }
+.kun-welcome p { margin: 0 0 12px }
+.kun .kun-inbox { padding: 6px; gap: 4px; min-width: 30px; color: var(--kun-muted); -webkit-app-region:no-drag }
+.kun .kun-inbox:hover { color: var(--kun-fg) }
+.kun-activity, .kun-environment { font-size: 13px }
+.kun-activity summary { display:flex; align-items:center; gap:8px; padding:6px; min-height:29px; border-radius:7px; color:var(--kun-muted); cursor:pointer }
+.kun-activity summary:hover { background:var(--kun-hover) }
+.kun-activity summary::-webkit-details-marker { display:none }
+.kun-activity [open] > summary > svg:last-child { transform: rotate(90deg) }
+.kun .kun-grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left }
+.kun .kun-btn.kun-grow, .kun .kun-btn.kun-entry { justify-content: flex-start }
+.kun .kun-entry { width: 100%; min-width: 0; padding: 6px; gap: 9px; text-align: left; overflow-wrap: anywhere }
+.kun .kun-entry svg { color:var(--kun-muted) }
+.kun-session { display: flex; gap: 1px; padding-inline-start: 13px; margin: 1px 0 }
+.kun .kun-session .kun-btn { min-height: 27px; font-size: 12px; padding-inline: 6px }
+.kun-session:hover { border-radius: 8px; background: color-mix(in srgb,var(--kun-hover),transparent 40%) }
+.kun-session .kun-btn:not(.kun-grow) { color: var(--kun-muted) }
+.kun-dot { display: inline-block; height: 6px; width: 6px; border-radius: 100%; background: var(--kun-accent) }
+.kun-done { background: var(--kun-good) }
+.kun-warning, .kun-secondary { padding: 7px 12px; margin: 0; font-size: 13px; color: var(--kun-muted); overflow-wrap: anywhere }
+.kun-delivery[data-status=failed] > div:first-child > span, .kun-pending, .kun-warning { color: light-dark(#935500,#ffc465) }
+.kun-dialog { background: var(--kun-panel); color: var(--kun-fg); font: inherit; border: 1px solid var(--kun-line); border-radius: 16px; width: min(520px,calc(100vw - 26px)); max-height: calc(100dvh - 36px); padding: 0; margin: auto }
+.kun-dialog::backdrop { background: rgb(0 0 0 / 36%) }
+.kun-dialog[data-floating] { position:absolute; z-index:22; inset: min(17%,110px) 0 auto; box-shadow:0 8px 40px #0003 }
+.kun-dialog-surface { padding: 16px; overflow-wrap: anywhere }
+.kun-dialog-surface > header { margin-bottom: 12px; padding: 0 0 9px; border-bottom: 1px solid var(--kun-line); font-size: 15px }
+.kun-dialog-surface > footer { flex-wrap: wrap; margin-top: 14px }
+.kun-search { display: block; min-width: 0; width: 100%; padding: 8px 10px; background: var(--kun-bg); color: var(--kun-fg); border: 1px solid var(--kun-line); border-radius: 9px; font: inherit }
+.kun-scroll { overflow: auto; max-height: 58dvh; margin-top: 10px; overscroll-behavior: contain }
+.kun .kun-action, .kun .kun-action:hover:not(:disabled) { color: light-dark(white,#102846); background: var(--kun-accent); padding-inline: 15px }
+.kun .kun-action:hover:not(:disabled) { filter: brightness(1.08) }
+.kun-files, .kun-line { border-bottom: 1px solid var(--kun-line); margin: 4px 0 6px; padding: 8px 14px }
+.kun-line[data-origin=true] { background: var(--kun-hover); border-left: 2px solid var(--kun-accent) }
+.kun-text { margin: 4px 0; overflow-wrap: anywhere; user-select: text; min-width: 0 }
+.kun-text pre { max-width:100%; overflow:auto }
+.kun .kun-reply-choice { flex-direction:column; align-items:stretch; width:100%; white-space:normal; text-align:left; overflow-wrap:anywhere }
+.kun-dialog small, .kun-delivery small { font-size: 12px; color: var(--kun-muted) }
+.kun-dialog .kun-row .kun-btn { white-space: nowrap }
+.kun .kun-tail { width: 100%; font-size: 13px; margin-block: 8px; overflow-wrap: anywhere }
+.kun .kun-queue-end:empty, .kun :is(.kun-inline,.kun-tail):has(> [data-kun-queue-anchor]:empty) { display: none }
+.kun-delivery { border: 1px solid var(--kun-line); border-radius: 12px; background: var(--kun-panel); padding: 8px 13px; display: grid; gap: 2px; min-width: 0; font-size: 13px }
+.kun-delivery .kun-row { min-width: 0; gap: 12px }
+.kun-delivery .kun-row .kun-btn { padding: 3px 0; min-height: 25px; color: var(--kun-accent) }
+.kun-delivery .kun-row .kun-btn.kun-grow { font-weight: 550; color: var(--kun-fg) }
+.kun-delivery .kun-row + .kun-row { color: var(--kun-muted) }
+.kun-delivery .kun-row:first-child > span { font-size: 12px }
+.kun-delivery[data-status=completed] .kun-row:first-child > span { color: var(--kun-good) }
+.kun-notices { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-size: 12px }
+.kun-notices > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.kun .kun-toast {
+  position: fixed; top: 16px; right: 16px; z-index: 1200; max-inline-size: min(400px, 90vw);
+  box-shadow: 0 5px 20px #0002; white-space: normal; overflow-wrap: anywhere; text-align:left;
+  max-width: min(100%, 400px); min-width: 0; min-height: 28px; padding: 3px 9px;
+  background: var(--kun-panel); border: 1px solid var(--kun-line); color: var(--kun-fg); border-radius: 10px;
+}
+.kun-notices:empty { display: none }
+.kun .kun-tool { color:var(--kun-muted); padding:4px; min-height:26px; min-width:26px; border-radius:7px }
+.kun .kun-tool[aria-pressed=true] { color:var(--kun-accent) }
+.kun .kun-chips { display:flex; flex-wrap:wrap; gap:6px; padding-block:4px 8px; max-height:20dvh; overflow:auto }
+[data-slot="conversation.input.dock"] .kun > :is(.kun-first,.kun-chips,.kun-preview,.kun-warning,.kun-notices) {
+  width: min(calc(var(--dsh-composer-card-max-width) - 2 * var(--dsh-composer-side-clearance)),calc(100% - 2 * var(--dsh-composer-side-clearance)));
+  margin-inline:auto; box-sizing:border-box
+}
+.kun .kun-chip { max-width:100%; text-align:left; line-height:1.45 }
+.kun .kun-chip { padding: 4px 9px; min-height: 26px; font-size: 12px; color: var(--kun-accent); background: color-mix(in srgb, var(--kun-accent) 12%, var(--kun-panel)); overflow-wrap: anywhere }
+.kun .kun-preview { position: relative; margin-bottom: 6px; font-size: 13px }
+.kun .kun-preview summary { padding-right: 32px }
+.kun .kun-preview > button { position: absolute; inset: 5px 4px auto auto }
+.kun .kun-preview svg { max-height: 105px }
+.kun .kun-board {
+  /* DSH reserves layer 1 for actual content outside the chat column.
+     The native column resize strips behind the canvas occupy layer 0. */
+  position:relative; z-index:1; display:flex; flex:1 0 auto; isolation:isolate;
+  height:calc(100dvh - 306px); min-height:390px; min-width:0; padding:10px 15px 4px
+}
+.kun-overlay-actions {
+  display:flex; gap:6px; width:min(var(--dsh-composer-card-max-width,780px),calc(100% - 32px));
+  margin:0 auto 8px; padding-inline:6px; box-sizing:border-box;
+}
+
+.kun-download, .kun-download form, .kun-dialog footer.kun-row { flex-wrap: wrap }

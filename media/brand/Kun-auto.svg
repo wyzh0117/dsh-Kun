@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1280" width="1280" height="1280" role="img" aria-label="Kun" stroke="none" data-kun-mark="">
+  <style>
+    svg[data-kun-mark] { color: light-dark(#181818, #ffffff); }
+    svg:root[data-kun-mark] { color: #181818; }
+    @media (prefers-color-scheme: dark) {
+      svg:root[data-kun-mark] { color: #ffffff; }
+    }
+  </style>
+  <path fill="currentColor" fill-rule="evenodd" transform="translate(12 0)" d="
+    M227 125
+    C273 244 414 327 570 397
+    C715 462 779 571 749 707
+    C855 584 952 520 1066 520
+    C1160 520 1196 569 1167 660
+    C1090 965 861 1155 615 1155
+    C417 1155 239 1048 195 898
+    C190 881 184 873 164 862
+    C98 826 65 749 87 666
+    C128 750 193 742 229 806
+    C270 731 341 769 382 718
+    C386 781 352 823 299 851
+    C270 867 265 889 286 914
+    C345 984 490 968 564 877
+    C636 788 567 736 466 714
+    C322 683 217 592 234 461
+    C360 609 578 552 658 658
+    C605 547 403 554 286 452
+    C188 367 164 233 227 125 Z
+    M774 887
+    C916 904 1028 815 1109 702
+    C1130 673 1147 654 1158 654
+    C1103 881 902 970 774 887 Z
+    M1037 656
+    A23 23 0 1 1 991 656
+    A23 23 0 1 1 1037 656 Z"/>
+</svg>

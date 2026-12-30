@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "verbatimModuleSyntax": true,
+    "types": [
+      "node",
+      "react",
+      "react-dom"
+    ]
+  },
+  "include": [
+    "src/host",
+    "src/shared",
+    "src/memory/*.ts",
+    "src/workflow/model.ts",
+    "tests/*.ts"
+  ],
+  "exclude": [
+    "tests/requests*.ts",
+    "tests/workflow*.ts",
+    "tests/navigation.test.ts"
+  ]
+}

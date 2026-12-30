@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/client", "src/requests", "src/workflow", "src/memory/ui.tsx", "tests/requests*.ts", "tests/workflow*.ts", "tests/navigation.test.ts"],
+  "exclude": ["node_modules"]
+}

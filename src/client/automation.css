@@ -1,0 +1,24 @@
+.kun-automation { display: grid; gap: 14px; padding: 12px; }
+.kun-automation section { display: grid; gap: 6px; min-width: 0; }
+.kun-automation h3, .kun-automation p { margin: 0; }
+.kun-automation h3 { font-size: 14px; }
+.kun-automation p { color: var(--kun-muted); }
+.kun-automation-select { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.kun-automation-select label { display: grid; gap: 4px; }
+.kun-automation-select select { min-width: 0; color: var(--kun-fg); background: var(--kun-panel); border: 1px solid var(--kun-line); border-radius: 6px; padding: 5px; }
+.kun-automation-checkbox { display: flex; align-items: center; gap: 6px; }
+.kun-automation-review, .kun-automation-binding { border: 1px solid var(--kun-line); border-radius: 8px; padding: 9px; }
+.kun-automation-binding { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 8px; }
+.kun-automation-steps, .kun-automation-edges { margin: 0; padding-left: 18px; overflow-wrap: anywhere; }
+.kun-automation-steps summary { cursor: pointer; }
+.kun-automation-steps p { padding: 3px 0; white-space: pre-wrap; }
+.kun-automation .kun-automation-error { color: var(--kun-danger); }
+@media (max-width: 520px) { .kun-automation-select { grid-template-columns: 1fr; } }
+.kun-automation-select input { min-width: 0; color: var(--kun-fg); background: var(--kun-panel); border: 1px solid var(--kun-line); border-radius: 6px; padding: 5px; }
+.kun-automation fieldset { min-width: 0; border: 1px solid var(--kun-line); border-radius: 6px; }
+.kun-automation :is(strong, summary, label, p) { overflow-wrap: anywhere; }
+.kun-automation summary { cursor: pointer; }
+.kun-automation .kun-row { flex-wrap: wrap; }
+.kun-automation .kun-row .kun-btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.kun-automation-select label, .kun-automation-binding > div { min-width: 0; }
+.kun-automation-select :is(select,input) { max-width: 100%; box-sizing: border-box; }

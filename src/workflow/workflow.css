@@ -1,0 +1,172 @@
+.kun .kun-flow {
+  color: var(--kun-fg);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  min-width: 0;
+}
+.kun .kun-flow-header,
+.kun .kun-flow-header-actions,
+.kun .kun-flow-breadcrumb,
+.kun .kun-flow-fields,
+.kun .kun-flow-dialog footer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.kun .kun-flow-header { justify-content: space-between; padding: 4px 0; }
+.kun .kun-flow-header-actions { margin-inline-start: auto; }
+.kun .kun-flow-notes { max-height: 22%; overflow: auto; font-size: 12px; line-height: 1.6; color: var(--kun-muted); overflow-wrap: anywhere; }
+.kun .kun-flow-header > select { max-width: min(100%, 380px); font-weight: 600; }
+.kun .kun-flow button,
+.kun .kun-flow select,
+.kun .kun-flow-dialog input,
+.kun .kun-flow-dialog select,
+.kun .kun-flow-dialog textarea {
+  color: var(--kun-fg);
+  background: var(--kun-panel);
+  border: 1px solid var(--kun-line);
+  border-radius: 7px;
+  font: inherit;
+  min-width: 0;
+  padding: 6px 9px;
+}
+.kun .kun-flow button { cursor: pointer; white-space: nowrap; }
+.kun .kun-flow button:hover:not(:disabled) { background: var(--kun-hover); }
+.kun .kun-flow button:focus-visible,
+.kun .kun-flow select:focus-visible,
+.kun .kun-flow-node:focus-visible { outline: 2px solid var(--kun-accent); outline-offset: 2px; }
+.kun .kun-flow button:disabled { opacity: .45; cursor: default; }
+.kun .kun-flow .kun-flow-primary { background: var(--kun-accent); color: var(--kun-bg); border-color: var(--kun-accent); }
+.kun .kun-flow .kun-flow-primary:hover:not(:disabled) { background: var(--kun-accent); filter: brightness(1.12); }
+.kun .kun-flow-heading-state, .kun .kun-flow-node-dest, .kun .kun-flow-no-workflows { color: var(--kun-muted); font-size: .85em; }
+.kun .kun-flow-no-workflows { align-self: center; padding: 72px 16px; }
+.kun .kun-flow-menu {
+  position: fixed; inset: 8px auto auto 8px; margin: 0; box-sizing: border-box;
+  width: min(224px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto;
+  color: var(--kun-fg); background: var(--kun-panel); border: 1px solid var(--kun-line);
+  border-radius: 8px; padding: 6px; overscroll-behavior: contain;
+}
+.kun .kun-flow-menu:popover-open { display: grid; gap: 3px; }
+.kun .kun-flow .kun-flow-menu button { text-align: start; border-color: transparent; white-space: normal; }
+.kun .kun-flow-breadcrumb button { border-color: transparent; background: transparent; }
+.kun .kun-flow-breadcrumb button + button::before { content: '›'; margin-inline-end: 12px; color: var(--kun-muted); }
+.kun .kun-flow-board {
+  position: relative;
+  overflow: hidden;
+  flex: 1 1 430px;
+  min-height: 330px;
+  background-color: var(--kun-bg);
+  background-image: radial-gradient(circle, var(--kun-line) 1px, transparent 1px);
+  border: 1px solid var(--kun-line);
+  border-radius: 12px;
+  touch-action: none;
+  isolation: isolate;
+  user-select: none;
+}
+.kun .kun-flow-hand { cursor: grab; }
+.kun .kun-flow-world { position: absolute; inset: 0; transform-origin: top left; pointer-events: none; }
+.kun .kun-flow-wires { position: absolute; overflow: visible; }
+.kun .kun-flow-wire, .kun .kun-flow-arrow, .kun .kun-flow-tether, .kun .kun-flow-wire-hit { fill: none; stroke: var(--kun-muted); stroke-width: 1.5; }
+.kun .kun-flow-wire-hit { stroke: transparent; stroke-width: 16; pointer-events: stroke; cursor: pointer; }
+.kun .kun-flow-edge-active .kun-flow-wire,
+.kun .kun-flow-wires g:focus-visible .kun-flow-wire,
+.kun .kun-flow-wires g:hover .kun-flow-wire,
+.kun .kun-flow-tether { stroke: var(--kun-accent); stroke-width: 2.5; }
+.kun .kun-flow-tether { stroke-dasharray: 5 4; }
+.kun .kun-flow-node {
+  position: absolute; display: grid; align-content: center; gap: 5px; padding: 13px 15px;
+  box-sizing: border-box; border: 1px solid var(--kun-line); border-radius: 12px; background: var(--kun-panel);
+  pointer-events: auto; cursor: grab;
+}
+.kun .kun-flow-node.kun-flow-selected { border-color: var(--kun-accent); box-shadow: 0 0 0 1px var(--kun-accent); }
+.kun .kun-flow-node-head { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12px; color: var(--kun-muted); }
+.kun .kun-flow-node-head button { margin-inline-start: auto; border: 0; padding: 0 4px; }
+.kun .kun-flow-node-head .kun-flow-status::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-inline-end: 6px; }
+.kun .kun-flow-node[data-status=passed] .kun-flow-status { color: var(--kun-good); }
+.kun .kun-flow-node[data-status=running] .kun-flow-status { color: var(--kun-accent); }
+.kun .kun-flow-node[data-status=blocked] .kun-flow-status,
+.kun .kun-flow-node[data-status=failed] .kun-flow-status,
+.kun .kun-flow-node[data-status=unknown] .kun-flow-status { color: var(--kun-danger); }
+.kun .kun-flow .kun-flow-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; text-align: start; padding: 0; border: 0; border-radius: 3px; background: transparent; }
+.kun .kun-flow-node-dest { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kun .kun-flow-stale { color: var(--kun-danger); font-size: 11px; position: absolute; right: 12px; bottom: 10px; }
+.kun .kun-flow .kun-flow-node [data-kun-port] { position: absolute; width: 13px; height: 13px; border: 2px solid var(--kun-line); padding: 0; border-radius: 50%; background: var(--kun-panel); top: calc(50% - 7px); cursor: crosshair; }
+.kun .kun-flow .kun-flow-node [data-kun-port]:hover { border-color: var(--kun-accent); }
+.kun .kun-flow-node [data-kun-port=in] { left: -7px; }
+.kun .kun-flow-node [data-kun-port=out] { right: -7px; }
+.kun .kun-flow-tools {
+  position: absolute; display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  padding: 4px; border: 1px solid var(--kun-line); border-radius: 9px;
+  background: var(--kun-panel); max-width: calc(100% - 24px); font-size: .85em;
+}
+.kun .kun-flow-tools button { border-color: transparent; }
+.kun .kun-flow-tools button[aria-pressed=true] { border-color: var(--kun-accent); }
+.kun .kun-flow-tools-start { left: 12px; top: 12px; }
+.kun .kun-flow-tools-selected { bottom: 12px; left: 12px; z-index: 2; }
+.kun .kun-flow-tools-selected span { margin-inline: 5px; }
+.kun .kun-flow-tools-zoom { bottom: 12px; right: 12px; }
+.kun .kun-flow-empty { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; pointer-events: none; color: var(--kun-muted); }
+.kun .kun-flow-empty button { pointer-events: auto; }
+.kun .kun-flow-box { position: absolute; pointer-events: none; border: 1px solid var(--kun-accent); background: color-mix(in srgb, var(--kun-accent) 13%, transparent); }
+.kun .kun-flow-dialog { color: var(--kun-fg); background: var(--kun-panel); border: 1px solid var(--kun-line); border-radius: 13px; padding: 19px; width: min(520px, 84vw); max-height: 85vh; overflow: auto; }
+.kun .kun-flow-dialog::backdrop { background: rgb(0 0 0 / 30%); }
+.kun .kun-flow-dialog-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.kun .kun-flow-dialog-title h2 { margin: 0; font-size: 1.1em; }
+.kun .kun-flow-dialog form, .kun .kun-flow-dialog fieldset { display: grid; gap: 12px; min-width: 0; border: 0; padding: 0; margin: 0; }
+.kun .kun-flow-dialog label { display: grid; gap: 5px; min-width: 0; }
+.kun .kun-flow-dialog textarea { resize: vertical; }
+.kun .kun-flow-fields > label { flex: 1 1 140px; }
+.kun .kun-flow-dialog .kun-flow-check { display: flex; align-items: center; }
+.kun .kun-flow-dialog footer { justify-content: flex-end; margin-top: 10px; }
+.kun .kun-flow-checklist { overflow-wrap: anywhere; line-height: 1.6; }
+.kun .kun-flow-checklist p { white-space: pre-wrap; margin: 3px 0; }
+.kun .kun-flow-checklist small { display: block; color: var(--kun-muted); font-size: .92em; }
+.kun .kun-flow-checklist article { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--kun-line); }
+.kun .kun-flow-error { color: var(--kun-danger); margin: 0; }
+.kun .kun-flow-result { white-space: pre-wrap; overflow-wrap: anywhere; }
+.kun .kun-flow-review { display: grid; gap: 6px; }
+.kun .kun-flow-review > div { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.kun .kun-flow-mini { width: 100%; max-height: 145px; display: block; }
+.kun .kun-flow-mini line { stroke: var(--kun-muted); stroke-width: 2; }
+.kun .kun-flow-mini rect { fill: var(--kun-panel); stroke: var(--kun-muted); stroke-width: 2; }
+.kun .kun-flow-mini [data-status=passed] rect { stroke: var(--kun-good); }
+.kun .kun-flow-mini [data-status=blocked] rect,
+.kun .kun-flow-mini [data-status=failed] rect { stroke: var(--kun-danger); }
+.kun .kun-flow-mini [data-status=running] rect { stroke: var(--kun-accent); }
+.kun .kun-flow-mini text { fill: var(--kun-fg); font-size: 18px; }
+.kun .kun-flow-preview, .kun .kun-flow-summary { border: 1px solid var(--kun-line); border-radius: 9px; padding: 9px 11px; color: var(--kun-fg); background: var(--kun-panel); }
+.kun .kun-flow-preview summary, .kun .kun-flow-summary summary { cursor: pointer; }
+.kun .kun-flow-preview summary span, .kun .kun-flow-summary span, .kun .kun-flow-trajectory time { font-size: .85em; color: var(--kun-muted); }
+.kun .kun-flow-preview button { width: 100%; border: 0; background: var(--kun-bg); margin-top: 7px; cursor: pointer; }
+.kun .kun-flow-summary button, .kun .kun-flow-trajectory button { color: inherit; background: transparent; border: 0; text-decoration: underline; cursor: pointer; }
+.kun .kun-flow-trajectory ol { display: grid; gap: 11px; padding-inline-start: 25px; }
+.kun .kun-flow-trajectory li > span, .kun .kun-flow-summary span, .kun .kun-flow-reference { margin-inline-start: 6px; }
+.kun .kun-flow-trajectory li time { display: block; }
+.kun .kun-flow-models { display: block; color: var(--kun-muted); overflow-wrap: anywhere; }
+.kun .kun-flow-models .kun-flow-error { display: block; }
+@media (max-width: 550px) {
+  .kun .kun-flow-tools-selected { bottom: 54px; }
+}
+
+.kun .kun-flow-wires [data-wire-kind=normal] :is(.kun-flow-wire,.kun-flow-arrow) { stroke: #4077bf; }
+.kun .kun-flow-wires [data-wire-kind=failure] :is(.kun-flow-wire,.kun-flow-arrow) { stroke: #c65c1a; }
+.kun .kun-flow-wires [data-wire-kind=failure] .kun-flow-wire { stroke-dasharray: 7 5; }
+.kun .kun-flow-wires [data-wire-kind=rework] :is(.kun-flow-wire,.kun-flow-arrow) { stroke: #8c52b6; }
+.kun .kun-flow-wire-label { fill: var(--kun-fg); stroke: var(--kun-bg); stroke-width: 3px; paint-order: stroke; font-size: 11px; cursor: pointer; pointer-events: painted; }
+
+.kun .kun-flow-subflow-picker { position: relative; font-size: 12px; }
+.kun .kun-flow-subflow-picker summary { cursor:pointer; padding: 4px; }
+.kun .kun-flow-subflow-picker > div { display:flex; flex-wrap:wrap; gap:4px; }
+.kun .kun-flow-subflow-picker button { cursor:grab; }
+
+/* Keep long translations and user titles inside the canvas controls. */
+.kun .kun-flow-board { container-type: inline-size; }
+.kun .kun-flow-tools-selected span,
+.kun .kun-flow-status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kun .kun-flow-tools-selected span { max-width: min(180px, 32cqw); }
+.kun .kun-flow-node-dest:has(+ .kun-flow-stale) { margin-inline-end: 78px; }
+.kun .kun-flow-empty { text-align: center; padding-inline: 16px; }
+.kun .kun-flow-dialog { overflow-wrap: anywhere; }
+.kun .kun-flow .kun-flow-dialog button { white-space: normal; overflow-wrap: anywhere; }
+@container (max-width: 685px) {
+  .kun .kun-flow-tools-selected { bottom: 58px; }
+}

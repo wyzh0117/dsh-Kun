@@ -1,0 +1,23 @@
+flowchart TB
+    accTitle: How Kun coordinates a release check
+    accDescr: Kun delegates directly or runs a workflow. Agents can message each other if DSH allows it. You review requests, results and run history in Kun.
+    U([You]) -->|Release check| K(Kun)
+    K -->|Delegate directly| S
+    K --> W(Workflow)
+    W -->|As dependencies are met| S
+    subgraph S[DSH sessions]
+        direction LR
+        A(Code review) <-->|Messages if permitted| B(Regression tests)
+    end
+    S -->|Requests| I
+    S -->|Replies and files| R
+    subgraph V[Back in Kun]
+        I(Task inbox)
+        R(Results and run history)
+    end
+    classDef hub fill:#376DAF,color:#fff,stroke:#376DAF,stroke-width:2px
+    class K hub
+    classDef task fill:#4077bf12,stroke:#7495b9
+    class U,W,A,B,I,R task
+    style S fill:#4077bf09,stroke:#7895b6
+    style V fill:#4077bf09,stroke:#7895b6
