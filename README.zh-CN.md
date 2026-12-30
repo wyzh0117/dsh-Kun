@@ -295,4 +295,4 @@ flowchart TB
 
 ## License
 
-[MIT + NO CLAUDE License（MITNC-1.0）](LICENSE) · `LicenseRef-MITNC-1.0`
+[MIT 许可证](LICENSE)

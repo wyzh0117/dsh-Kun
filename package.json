@@ -136,7 +136,7 @@
     "typescript": "~5.9.3"
   },
   "icon": "media/brand/Kun-auto.svg",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wyzh0117/dsh-Kun.git"

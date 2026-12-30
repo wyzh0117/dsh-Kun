@@ -295,4 +295,4 @@ When you need to coordinate sessions, open Kun.
 
 ## License
 
-[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) · `LicenseRef-MITNC-1.0`
+[MIT License](LICENSE)
