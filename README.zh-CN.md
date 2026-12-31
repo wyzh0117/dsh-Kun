@@ -19,10 +19,10 @@ Kun 是一个为 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deep
 
 让 Agent 各自工作，让你的注意力留在真正重要的事情上。
 
-[![Kun 宣传片《One Window》封面，点击获取 1080p 视频](media/film/one-window/poster.webp)](https://github.com/user-attachments/assets/cccfb2bf-d0eb-442b-a90e-9ad86a7b5408)
+[![Kun 宣传片《One Window》封面，点击获取 1080p 视频](media/film/one-window/poster.webp)](https://github.com/user-attachments/assets/3a5a8250-f6ef-4426-874e-93ecb910e74c)
 
 <p align="center">
-  <strong>One Window</strong> · 47 秒 ·
+  <strong>One Window</strong> · 48 秒 ·
   <a href="https://github.com/wyzh0117/dsh-Kun/releases/download/v1.0.0/Kun-One-Window-1080p60.mp4">1080p60 MP4</a> ·
   <a href="https://github.com/wyzh0117/dsh-Kun/releases/download/v1.0.0/Kun-One-Window-4K60.mp4">4K60 MP4</a>
 </p>

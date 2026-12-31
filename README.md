@@ -19,10 +19,10 @@ Use one persistent window to coordinate agents, build workflows, handle pending 
 
 Let each agent get on with its work while you focus on what matters.
 
-[![One Window, the Kun launch film. Select the cover for the 1080p video.](media/film/one-window/poster.webp)](https://github.com/user-attachments/assets/cccfb2bf-d0eb-442b-a90e-9ad86a7b5408)
+[![One Window, the Kun launch film. Select the cover for the 1080p video.](media/film/one-window/poster.webp)](https://github.com/user-attachments/assets/3a5a8250-f6ef-4426-874e-93ecb910e74c)
 
 <p align="center">
-  <strong>One Window</strong> · 47 seconds ·
+  <strong>One Window</strong> · 48 seconds ·
   <a href="https://github.com/wyzh0117/dsh-Kun/releases/download/v1.0.0/Kun-One-Window-1080p60.mp4">1080p60 MP4</a> ·
   <a href="https://github.com/wyzh0117/dsh-Kun/releases/download/v1.0.0/Kun-One-Window-4K60.mp4">4K60 MP4</a>
 </p>
